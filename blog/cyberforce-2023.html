@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberForce 2023 · Shree Ram Abayankar Balaji</title>
+<meta name="claude:search" content="Blog post about a university team competing in a national defensive cybersecurity competition run by the U.S. Department of Energy. It covers the team, the competition format and the result, with a team photo. Black page with acid lime accents.">
+<meta name="description" content="Shree Ram Abayankar Balaji: PhD researcher in cybersecurity for smart grids, distributed energy resources and industrial control systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700;112..125,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE electric and precise: a lab bench at night
+   IDEA an oscilloscope / substation HMI screen: black glass, live traces, one detector that lights up
+   PICTURE live DER grid schematic; blue telemetry flowing, a spoofed command caught by the lime edge detector
+   COLOUR black ground, acid lime #c6ff1a for what matters, electric blue #2e6bff support; fixed dark in both themes
+   TYPE Archivo Expanded 800 display + Inter text, JetBrains Mono only for protocol and hardware tags
+   LAYOUT name across the top, schematic full width beneath; bands below in two columns, stacked under 820px */
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0e1014;--ink:#f2f4f0;--mute:#9aa0a8;--rule:#22262d;--lime:#c6ff1a;--blue:#2e6bff;--blue2:#6f9bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--lime);color:#000}
+a{color:inherit;text-decoration-color:color-mix(in srgb,var(--lime) 50%,transparent);text-underline-offset:3px}
+a:hover{color:var(--lime)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.band{padding-block:clamp(40px,5vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,46px);margin-bottom:28px}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.lime{color:var(--lime)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:12px max(5vw,16px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+nav .me{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:17px;text-decoration:none;margin-right:auto}
+nav .me b{color:var(--lime)}
+.links-n{display:contents}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
+nav a:hover{color:var(--lime)}
+.hero{background:radial-gradient(80% 60% at 50% 100%,color-mix(in srgb,var(--blue) 22%,transparent),transparent 70%),var(--bg)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.hero h1{font-size:clamp(38px,6.4vw,84px);line-height:.98}
+.hero h1 span{color:var(--lime)}
+.hero .role{font-size:clamp(17px,1.6vw,20px);margin:20px 0 0;color:#c9cdd3;max-width:44ch}
+.hero .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.shot{position:relative;margin:0;justify-self:end;width:min(100%,340px);aspect-ratio:1;padding:10px}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;filter:saturate(.9) contrast(1.05)}
+.shot::before,.shot::after{content:"";position:absolute;width:34px;height:34px;border:2px solid var(--lime)}
+.shot::before{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.shot::after{bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #333a44;border-radius:999px;text-decoration:none;font-size:15px;color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--blue2);color:var(--ink);background:color-mix(in srgb,var(--blue) 18%,transparent)}
+.btn.solid{background:var(--lime);color:#000;border-color:var(--lime);font-weight:600}
+.btn.solid:hover{background:#d8ff5c;color:#000}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:48px 0 0;border-top:1px solid var(--rule)}
+.strip div{padding:22px 20px 30px 0;border-right:1px solid var(--rule)}
+.strip div+div{padding-left:24px}
+.strip div:last-child{border-right:0}
+.strip dt{font-size:14px;color:var(--mute);order:2}
+.strip dd{margin:0 0 4px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(28px,3vw,40px);color:var(--lime);line-height:1}
+.strip div{display:flex;flex-direction:column}
+.strip dd{order:1}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 64px}
+.facts{margin:0;border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0}
+.big{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;color:var(--lime)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span,.mono span{border:1px solid #2a3140;padding:4px 11px;border-radius:6px;font-size:14px;color:#cfd6e4}
+.mono span{font:500 13px "JetBrains Mono",monospace;color:var(--blue2);border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.mono{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.alt{background:var(--bg2);border-block:1px solid var(--rule)}
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.xp>li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:6px 40px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.xp .d{font-size:15px;color:var(--lime);white-space:nowrap;padding-top:2px}
+.xp h3{font-size:20px}
+.xp .o{color:var(--mute);margin-top:4px}
+.xp ul{margin:12px 0 0;padding-left:18px;color:#c9cdd3;max-width:75ch}
+.xp ul li{margin-bottom:6px}
+.pubbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.pubbar input{flex:1 1 260px;font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid #333a44;border-radius:10px;background:var(--bg2);color:var(--ink)}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #333a44;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--blue2)}
+.chip[aria-pressed=true]{background:var(--lime);color:#000;border-color:var(--lime)}
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.pubs li{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.pubs .yr{font:500 14px "JetBrains Mono",monospace;color:var(--mute)}
+.pubs a.t{font-size:18px;font-weight:600;line-height:1.35;text-decoration:none}
+.pubs .t{font-size:18px;font-weight:600;line-height:1.35;text-decoration:none;display:block}
+.pubs a.t:hover{color:var(--lime)}
+.pubs .au{display:block;color:#c9cdd3;font-size:15px;margin-top:6px}
+.pubs .au b{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:3px}
+.cit{color:var(--blue2);white-space:nowrap}
+.pubs .v{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.kind{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid #333a44;color:var(--mute);white-space:nowrap}
+.kind.j{background:var(--blue);border-color:var(--blue);color:#fff}
+.kind.m{border-style:dashed}
+.empty{padding:24px 0;color:var(--mute)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:11px 0;border-bottom:1px solid var(--rule)}
+.list small{display:block;color:var(--mute);font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px;margin-top:8px}
+.skills div{padding:14px 0;border-bottom:1px solid var(--rule)}
+.skills b{display:block;font-size:14px;color:var(--lime);font-weight:500;margin-bottom:4px}
+.news{display:grid;gap:14px}
+.news div{border-left:2px solid var(--blue);padding:4px 0 4px 16px}
+.news p{font-size:14px;color:var(--mute);margin:6px 0 0}
+footer{border-top:1px solid var(--rule);background:radial-gradient(70% 90% at 0% 100%,color-mix(in srgb,var(--lime) 10%,transparent),transparent 60%),var(--bg)}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+footer h2{font-size:clamp(34px,5vw,64px)}
+footer .small{font-size:14px;color:var(--mute);margin-top:48px;padding-top:16px;border-top:1px solid var(--rule)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:820px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(2){border-right:0}.strip div:nth-child(3){padding-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--rule)}.hero .top,.two,footer .cols{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.shot{grid-row:1;justify-self:start;width:160px}}
+@media(max-width:640px){.xp>li{grid-template-columns:minmax(0,1fr)}.pubs li{grid-template-columns:minmax(0,1fr) auto}.pubs .yr{grid-column:1/-1}nav .links-n{display:none}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.nc{display:flex;flex-direction:column;gap:10px;height:100%;padding:26px;border:1px solid var(--rule);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.nc:hover{border-color:var(--lime);transform:translateY(-2px);color:inherit}
+.nc .d{color:var(--lime);font-size:14px}
+.nc.img{padding:0;overflow:hidden}
+.nc.img>*:not(img):not(.band-t){margin-inline:26px}
+.nc.img>.d{margin-top:22px}
+.nc.img>.go{margin-bottom:26px}
+.nc img,.band-t{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--rule)}
+.band-t{display:flex;flex-direction:column;justify-content:flex-end;padding:22px 26px;background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--blue) 55%,transparent),transparent 60%),#0d1118;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:22px;line-height:1.15;color:var(--ink)}
+.band-t b{color:var(--lime);font-size:15px;font-weight:700;letter-spacing:.02em}
+.nc .tt{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:20px;line-height:1.3}
+.nc .src{color:var(--mute);font-size:15px}
+.nc .go{margin-top:auto;padding-top:14px;color:var(--blue2);font-weight:600;font-size:15px}
+.nc:hover .go{color:var(--lime)}
+.multi{position:relative}
+.multi .cover{position:absolute;inset:0;z-index:1;border-radius:14px}
+.multi:hover{border-color:var(--lime);transform:translateY(-2px)}
+.multi .rel{position:relative;z-index:2;display:block;margin-top:4px;padding:12px 14px;border:1px solid #2a3140;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600}
+.multi .rel small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-bottom:2px}
+.multi .rel:hover{border-color:var(--blue2);color:var(--blue2)}
+@media(prefers-reduced-motion:reduce){.nc{transition:none}.nc:hover{transform:none}}
+
+.post{max-width:820px;margin:0 auto}
+.post .back{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:26px}
+.post .back:hover{color:var(--lime)}
+.post .meta{color:var(--lime);font-size:15px;margin-bottom:14px}
+.post h1{font-size:clamp(32px,4.6vw,54px);margin-bottom:22px}
+.post .lede{font-size:clamp(18px,1.8vw,21px);color:#d6dae0;margin-bottom:30px}
+.post p{font-size:17px;line-height:1.7;color:#d6dae0}
+.post h2{font-size:clamp(24px,2.6vw,32px);margin:54px 0 18px}
+.post figure{margin:30px 0}
+.post figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}
+.post figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.wide{max-width:1240px;margin-inline:auto}
+.draft{border:1px dashed #3a4250;border-radius:10px;padding:12px 16px;color:var(--mute);font-size:14px;margin:0 0 30px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-top:1px solid var(--rule);margin:30px 0}
+.figs div{padding:18px 16px 22px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(30px,3.4vw,44px);color:var(--lime);line-height:1;margin-bottom:6px}
+.figs span{color:var(--mute);font-size:14px}
+.team{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
+.team span{border:1px solid #2a3140;border-radius:999px;padding:5px 14px;font-size:15px}
+.team span.me{border-color:var(--lime);color:var(--lime)}
+.related{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;text-decoration:none;background:var(--bg2);margin-top:14px}
+.related:hover{border-color:var(--lime);color:inherit}
+.related small{display:block;color:var(--mute);margin-bottom:4px}
+.related b{font-size:18px}
+.related em{display:block;font-style:normal;color:var(--blue2);margin-top:8px;font-weight:600}
+
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="../index.html">SRABAY<b>.</b></a>
+  <span class="links-n"><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#publications">Publications</a><a href="../index.html#skills">Skills</a><a href="../news.html">News</a><a href="../blog.html" aria-current="page" style="color:var(--lime)">Blog</a><a href="../index.html#contact">Contact</a></span>
+</div></nav>
+<main class="band"><article class="post">
+  <a class="back" href="../blog.html">← All posts</a>
+  <div class="meta">November 2023 · Competition</div>
+  <h1>UND CyberHawks at the DOE CyberForce® Competition</h1>
+  <p class="lede">Our four-person graduate team took on 102 other teams from 75 colleges in the U.S. Department of Energy’s national defensive cybersecurity competition, and placed 48th.</p>
+  <figure><img src="../img/blog/cyberforce-2023.webp" width="1600" height="1200" alt="The four UND CyberHawks team members in CyberForce Competition shirts in front of a U.S. Department of Energy backdrop"><figcaption>Team UND CyberHawks at the CyberForce Program, 2023.</figcaption></figure>
+  <p>We’re happy to share that our team from the University of North Dakota took part in the CyberForce® Program, a national cybersecurity competition hosted by the U.S. Department of Energy (DOE) and supported by Argonne National Laboratory (ANL) and Pacific Northwest National Laboratory (PNNL).</p>
+  <div class="figs"><div><b>48th</b><span>Final placement</span></div><div><b>103</b><span>Teams competing</span></div><div><b>75</b><span>Colleges represented</span></div><div><b>1</b><span>Day of live competition</span></div></div>
+  <h2>The team</h2>
+  <p>UND CyberHawks was made up of four graduate students:</p>
+  <div class="team"><span>Akshay Ram Ramchandar</span><span class="me">Shree Ram Abayankar Balaji</span><span>Barathwaja Subash Chandar</span><span>Niroop Sugunaraj</span></div>
+  <h2>How the competition works</h2>
+  <p>CyberForce challenges teams to apply their cybersecurity expertise in realistic scenarios built around red team attack chains. The live competition itself runs for a single day, but the work starts well before that.</p>
+  <p>In the days leading up to it, each team prepares and submits deliverables, including documentation, a video briefing and vulnerability assessments, and hardens the environment it will have to defend. On competition day, teams defend their systems against live cyberattacks, respond to and resolve anomalies, and keep strengthening their infrastructure under pressure.</p>
+  <p>Along the way we also got to network with other cybersecurity students and professionals and learn from their experience.</p>
+  <h2>Looking back</h2>
+  <p>We are proud of the result and grateful for the support we received from our peers, our mentors and UND. Congratulations to every team for their performance and sportsmanship. CyberForce is an excellent way to grow as cybersecurity professionals and to contribute to the field, and we look forward to competing again.</p>
+</article></main>
+<footer class="band"><div class="wrap">
+  <p class="small" style="margin-top:0;border-top:0;padding-top:0">© 2026 Shree Ram Abayankar Balaji · <a href="../index.html">Home</a> · <a href="../blog.html">Blog</a> · <a href="mailto:srabay16@gmail.com">srabay16@gmail.com</a></p>
+</div></footer>
+</body>
+</html>

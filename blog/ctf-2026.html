@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTF 2026: 213 teams, 43 countries, one final · Shree Ram Abayankar Balaji</title>
+<meta name="claude:search" content="Blog post about the third year of a national student Capture the Flag competition, whose online qualifiers drew teams from dozens of countries before an in-person final. Shows an interactive world map of teams by country, key figures, challenge categories and photos. Black page with acid lime accents.">
+<meta name="description" content="Shree Ram Abayankar Balaji: PhD researcher in cybersecurity for smart grids, distributed energy resources and industrial control systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700;112..125,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE electric and precise: a lab bench at night
+   IDEA an oscilloscope / substation HMI screen: black glass, live traces, one detector that lights up
+   PICTURE live DER grid schematic; blue telemetry flowing, a spoofed command caught by the lime edge detector
+   COLOUR black ground, acid lime #c6ff1a for what matters, electric blue #2e6bff support; fixed dark in both themes
+   TYPE Archivo Expanded 800 display + Inter text, JetBrains Mono only for protocol and hardware tags
+   LAYOUT name across the top, schematic full width beneath; bands below in two columns, stacked under 820px */
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0e1014;--ink:#f2f4f0;--mute:#9aa0a8;--rule:#22262d;--lime:#c6ff1a;--blue:#2e6bff;--blue2:#6f9bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--lime);color:#000}
+a{color:inherit;text-decoration-color:color-mix(in srgb,var(--lime) 50%,transparent);text-underline-offset:3px}
+a:hover{color:var(--lime)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.band{padding-block:clamp(40px,5vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,46px);margin-bottom:28px}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.lime{color:var(--lime)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:12px max(5vw,16px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+nav .me{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:17px;text-decoration:none;margin-right:auto}
+nav .me b{color:var(--lime)}
+.links-n{display:contents}
+nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
+nav a:hover{color:var(--lime)}
+.hero{background:radial-gradient(80% 60% at 50% 100%,color-mix(in srgb,var(--blue) 22%,transparent),transparent 70%),var(--bg)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.hero h1{font-size:clamp(38px,6.4vw,84px);line-height:.98}
+.hero h1 span{color:var(--lime)}
+.hero .role{font-size:clamp(17px,1.6vw,20px);margin:20px 0 0;color:#c9cdd3;max-width:44ch}
+.hero .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.shot{position:relative;margin:0;justify-self:end;width:min(100%,340px);aspect-ratio:1;padding:10px}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;filter:saturate(.9) contrast(1.05)}
+.shot::before,.shot::after{content:"";position:absolute;width:34px;height:34px;border:2px solid var(--lime)}
+.shot::before{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:6px}
+.shot::after{bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #333a44;border-radius:999px;text-decoration:none;font-size:15px;color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--blue2);color:var(--ink);background:color-mix(in srgb,var(--blue) 18%,transparent)}
+.btn.solid{background:var(--lime);color:#000;border-color:var(--lime);font-weight:600}
+.btn.solid:hover{background:#d8ff5c;color:#000}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:48px 0 0;border-top:1px solid var(--rule)}
+.strip div{padding:22px 20px 30px 0;border-right:1px solid var(--rule)}
+.strip div+div{padding-left:24px}
+.strip div:last-child{border-right:0}
+.strip dt{font-size:14px;color:var(--mute);order:2}
+.strip dd{margin:0 0 4px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(28px,3vw,40px);color:var(--lime);line-height:1}
+.strip div{display:flex;flex-direction:column}
+.strip dd{order:1}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px 64px}
+.facts{margin:0;border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--mute);font-size:14px}
+.facts dd{margin:0}
+.big{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;color:var(--lime)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span,.mono span{border:1px solid #2a3140;padding:4px 11px;border-radius:6px;font-size:14px;color:#cfd6e4}
+.mono span{font:500 13px "JetBrains Mono",monospace;color:var(--blue2);border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.mono{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.alt{background:var(--bg2);border-block:1px solid var(--rule)}
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.xp>li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:6px 40px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.xp .d{font-size:15px;color:var(--lime);white-space:nowrap;padding-top:2px}
+.xp h3{font-size:20px}
+.xp .o{color:var(--mute);margin-top:4px}
+.xp ul{margin:12px 0 0;padding-left:18px;color:#c9cdd3;max-width:75ch}
+.xp ul li{margin-bottom:6px}
+.pubbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.pubbar input{flex:1 1 260px;font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid #333a44;border-radius:10px;background:var(--bg2);color:var(--ink)}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #333a44;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--blue2)}
+.chip[aria-pressed=true]{background:var(--lime);color:#000;border-color:var(--lime)}
+.pubs{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.pubs li{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.pubs .yr{font:500 14px "JetBrains Mono",monospace;color:var(--mute)}
+.pubs a.t{font-size:18px;font-weight:600;line-height:1.35;text-decoration:none}
+.pubs .t{font-size:18px;font-weight:600;line-height:1.35;text-decoration:none;display:block}
+.pubs a.t:hover{color:var(--lime)}
+.pubs .au{display:block;color:#c9cdd3;font-size:15px;margin-top:6px}
+.pubs .au b{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:3px}
+.cit{color:var(--blue2);white-space:nowrap}
+.pubs .v{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.kind{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid #333a44;color:var(--mute);white-space:nowrap}
+.kind.j{background:var(--blue);border-color:var(--blue);color:#fff}
+.kind.m{border-style:dashed}
+.empty{padding:24px 0;color:var(--mute)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:11px 0;border-bottom:1px solid var(--rule)}
+.list small{display:block;color:var(--mute);font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 40px;margin-top:8px}
+.skills div{padding:14px 0;border-bottom:1px solid var(--rule)}
+.skills b{display:block;font-size:14px;color:var(--lime);font-weight:500;margin-bottom:4px}
+.news{display:grid;gap:14px}
+.news div{border-left:2px solid var(--blue);padding:4px 0 4px 16px}
+.news p{font-size:14px;color:var(--mute);margin:6px 0 0}
+footer{border-top:1px solid var(--rule);background:radial-gradient(70% 90% at 0% 100%,color-mix(in srgb,var(--lime) 10%,transparent),transparent 60%),var(--bg)}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+footer h2{font-size:clamp(34px,5vw,64px)}
+footer .small{font-size:14px;color:var(--mute);margin-top:48px;padding-top:16px;border-top:1px solid var(--rule)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:820px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(2){border-right:0}.strip div:nth-child(3){padding-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--rule)}.hero .top,.two,footer .cols{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.shot{grid-row:1;justify-self:start;width:160px}}
+@media(max-width:640px){.xp>li{grid-template-columns:minmax(0,1fr)}.pubs li{grid-template-columns:minmax(0,1fr) auto}.pubs .yr{grid-column:1/-1}nav .links-n{display:none}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.nc{display:flex;flex-direction:column;gap:10px;height:100%;padding:26px;border:1px solid var(--rule);border-radius:14px;background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.nc:hover{border-color:var(--lime);transform:translateY(-2px);color:inherit}
+.nc .d{color:var(--lime);font-size:14px}
+.nc.img{padding:0;overflow:hidden}
+.nc.img>*:not(img):not(.band-t){margin-inline:26px}
+.nc.img>.d{margin-top:22px}
+.nc.img>.go{margin-bottom:26px}
+.nc img,.band-t{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--rule)}
+.band-t{display:flex;flex-direction:column;justify-content:flex-end;padding:22px 26px;background:radial-gradient(90% 120% at 100% 0%,color-mix(in srgb,var(--blue) 55%,transparent),transparent 60%),#0d1118;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:22px;line-height:1.15;color:var(--ink)}
+.band-t b{color:var(--lime);font-size:15px;font-weight:700;letter-spacing:.02em}
+.nc .tt{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:700;font-size:20px;line-height:1.3}
+.nc .src{color:var(--mute);font-size:15px}
+.nc .go{margin-top:auto;padding-top:14px;color:var(--blue2);font-weight:600;font-size:15px}
+.nc:hover .go{color:var(--lime)}
+.multi{position:relative}
+.multi .cover{position:absolute;inset:0;z-index:1;border-radius:14px}
+.multi:hover{border-color:var(--lime);transform:translateY(-2px)}
+.multi .rel{position:relative;z-index:2;display:block;margin-top:4px;padding:12px 14px;border:1px solid #2a3140;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600}
+.multi .rel small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-bottom:2px}
+.multi .rel:hover{border-color:var(--blue2);color:var(--blue2)}
+@media(prefers-reduced-motion:reduce){.nc{transition:none}.nc:hover{transform:none}}
+
+.post{max-width:820px;margin:0 auto}
+.post .back{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:26px}
+.post .back:hover{color:var(--lime)}
+.post .meta{color:var(--lime);font-size:15px;margin-bottom:14px}
+.post h1{font-size:clamp(32px,4.6vw,54px);margin-bottom:22px}
+.post .lede{font-size:clamp(18px,1.8vw,21px);color:#d6dae0;margin-bottom:30px}
+.post p{font-size:17px;line-height:1.7;color:#d6dae0}
+.post h2{font-size:clamp(24px,2.6vw,32px);margin:54px 0 18px}
+.post figure{margin:30px 0}
+.post figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--rule)}
+.post figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.wide{max-width:1240px;margin-inline:auto}
+.draft{border:1px dashed #3a4250;border-radius:10px;padding:12px 16px;color:var(--mute);font-size:14px;margin:0 0 30px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));border-top:1px solid var(--rule);margin:30px 0}
+.figs div{padding:18px 16px 22px 0;border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(30px,3.4vw,44px);color:var(--lime);line-height:1;margin-bottom:6px}
+.figs span{color:var(--mute);font-size:14px}
+.team{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
+.team span{border:1px solid #2a3140;border-radius:999px;padding:5px 14px;font-size:15px}
+.team span.me{border-color:var(--lime);color:var(--lime)}
+.related{display:block;border:1px solid var(--rule);border-radius:14px;padding:20px 22px;text-decoration:none;background:var(--bg2);margin-top:14px}
+.related:hover{border-color:var(--lime);color:inherit}
+.related small{display:block;color:var(--mute);margin-bottom:4px}
+.related b{font-size:18px}
+.related em{display:block;font-style:normal;color:var(--blue2);margin-top:8px;font-weight:600}
+.yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:start;margin:24px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.tile{aspect-ratio:1;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1;color:#7d8590;background:#12151b;border:1px solid #1c2129}
+.tile b{font-weight:600;font-size:12px}
+.tile.on{color:#000;border-color:transparent}
+.tile.on i{font-style:normal;font-size:11px;font-weight:600;opacity:.75}
+.scale{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin-top:12px}
+.scale span{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--lime) 28%,#12151b),var(--lime))}
+.top{list-style:none;margin:0;padding:0}
+.top li{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.top .b{height:10px;border-radius:5px;background:var(--blue)}
+.top .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.top li:first-child .b{background:var(--lime)}
+.world{position:relative;border:1px solid var(--rule);border-radius:14px;background:#0b0d11;padding:10px}
+.world svg{display:block;width:100%;height:auto}
+.world path{stroke:#07080a;stroke-width:.4;fill:#1a1e26}
+.world path.on{cursor:pointer}
+.world path.on:hover{stroke:#fff;stroke-width:.8}
+#tip{position:absolute;pointer-events:none;background:#0e1014;border:1px solid #333a44;border-radius:6px;padding:5px 10px;font-size:13px;opacity:0;white-space:nowrap}
+.grow{margin:20px 0 8px}
+.grow div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;font-size:15px}
+.grow .bar{height:30px;border-radius:6px;background:var(--blue);display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.grow .bar.l{background:var(--lime);color:#000}
+@media(max-width:760px){.yr{grid-template-columns:minmax(0,1fr)}.tile{font-size:9px}.tile b{font-size:10px}.tile.on i{font-size:9px}}
+.series{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 30px;font-size:15px}
+.series a{border:1px solid #2a3140;border-radius:999px;padding:6px 14px;text-decoration:none}
+.series a:hover{border-color:var(--lime)}
+.series a[aria-current]{background:var(--lime);color:#000;border-color:var(--lime)}
+.series a b{font-weight:700}
+.thanks{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px}
+.thanks span{border:1px solid #2a3140;border-radius:999px;padding:5px 14px;font-size:15px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 20px}
+.cats span{font:500 14px "JetBrains Mono",monospace;color:var(--blue2);border:1px solid color-mix(in srgb,var(--blue) 45%,transparent);border-radius:6px;padding:4px 11px}
+.post .yr{margin:24px 0}
+.post .tiles{max-width:560px}
+
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="../index.html">SRABAY<b>.</b></a>
+  <span class="links-n"><a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#publications">Publications</a><a href="../index.html#skills">Skills</a><a href="../news.html">News</a><a href="../blog.html" aria-current="page" style="color:var(--lime)">Blog</a><a href="../index.html#contact">Contact</a></span>
+</div></nav>
+<main class="band"><article class="post">
+  <a class="back" href="../blog.html">← All posts</a>
+  <div class="meta">October 26, 2026 · Event organizing</div>
+  <h1>CTF 2026: 213 teams, 43 countries, one final</h1>
+  <div class="series"><span class="mute">The CyberHawks CTF series</span><a href="ctf-2024.html"><b>2024</b> First edition</a><a href="ctf-2025.html"><b>2025</b> The big leap</a><a href="ctf-2026.html" aria-current="page"><b>2026</b> Going global</a></div>
+  <p class="lede">The UND CyberHawks National CTF 2026 is a wrap. This year the qualifiers went global on Hack The Box, and the in-person final, part of IEEE CARS 2026 (the 6th IEEE Cyber Awareness and Research Symposium), was the biggest competition I’ve had the privilege of coordinating.</p>
+  <div class="figs"><div><b>213</b><span>Qualifier teams</span></div><div><b>43</b><span>Countries</span></div><div><b>60</b><span>Finalist teams</span></div><div><b>34</b><span>Institutions in the final</span></div></div>
+  <h2>Qualifiers: our biggest yet</h2>
+  <p>The 2026 qualifiers ran online on Hack The Box. 95 teams came from the U.S., and the rest from India, Morocco, Brazil, South Korea and 38 other countries.</p>
+  <div class="yr" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)"><div class="world" id="world"><div id="tip" role="status"></div></div><div><p class="mute" style="margin-top:0">Top countries by qualifier teams</p><ol class="top" id="topw"></ol></div></div>
+  <h2>60 teams, 34 institutions, one final</h2>
+  <p>On October 26, finalists filled the Small Henry Ballroom in the Memorial Union at UND. The field ran from high school cyber clubs through universities to the U.S. Air Force Academy, a real look at where the next wave of security talent is coming from.</p>
+  <p>Teams had three hours of Jeopardy-style challenges across six categories:</p>
+  <div class="cats"><span>web</span><span>crypto</span><span>forensics</span><span>reverse engineering</span><span>pwn</span><span>misc</span></div>
+  <figure><img src="../img/blog/ctf-2026.webp" alt="Overhead view of finalist teams competing at laptops in the Small Henry Ballroom" style="width:100%;border-radius:14px;border:1px solid var(--rule);aspect-ratio:16/9;object-fit:cover"><figcaption>The final in the Small Henry Ballroom, Memorial Union, UND.</figcaption></figure>
+  <p>Special mention to The Cyber Saguaros from the University of Arizona for bringing a full cactus costume to a CTF final.</p>
+  <h2>Thank you</h2>
+  <p>Coordinating this as lead organizer was a big lift, and it came together because of the team behind it. Thank you to Hack The Box for powering the platform, to Credly and SkillBit for prizes, to our sponsors, and to UND C2SR and Dr. Prakash Ranganathan for backing this from day one.</p>
+  <div class="thanks"><span>Hack The Box</span><span>Credly</span><span>SkillBit</span><span>UND C2SR</span><span>Dr. Prakash Ranganathan</span></div>
+  <p>See you in 2027.</p>
+</article></main>
+<footer class="band"><div class="wrap">
+  <p class="small" style="margin-top:0;border-top:0;padding-top:0">© 2026 Shree Ram Abayankar Balaji · <a href="../index.html">Home</a> · <a href="../blog.html">Blog</a> · <a href="mailto:srabay16@gmail.com">srabay16@gmail.com</a></p>
+</div></footer>
+<script>
+{
+const box=document.getElementById("world"),tip=document.getElementById("tip"),topw=document.getElementById("topw");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short={"United States of America":"United States"};
+fetch("../data/world-2026.json").then(r=>r.json()).then(d=>{
+  const max=Math.max(...Object.values(d.counts));
+  const fill=n=>`color-mix(in srgb, #c6ff1a ${Math.round(30+70*Math.pow(n/max,.45))}%, #1a1e26)`;
+  box.insertAdjacentHTML("beforeend",`<svg viewBox="${esc(d.vb)}" role="img" aria-label="World map of 2026 qualifier teams by country">${d.paths.map(([n,p])=>{const c=d.counts[n];return `<path d="${esc(p)}" data-n="${esc(short[n]||n)}" data-c="${c||0}" ${c?`class="on" style="fill:${fill(c)}"`:""}></path>`}).join("")}</svg>`);
+  const items=Object.entries(d.counts).sort((a,b)=>b[1]-a[1]).slice(0,8),m=items[0][1];
+  topw.innerHTML=items.map(([n,v])=>`<li><span>${esc(short[n]||n)}</span><span class="b" style="width:${(v/m*100).toFixed(0)}%"></span><span class="n">${v}</span></li>`).join("");
+  box.addEventListener("mousemove",e=>{const p=e.target.closest("path.on");if(!p){tip.style.opacity=0;return}const r=box.getBoundingClientRect();tip.textContent=`${p.dataset.n}: ${p.dataset.c} team${p.dataset.c>1?"s":""}`;tip.style.left=(e.clientX-r.left+12)+"px";tip.style.top=(e.clientY-r.top+12)+"px";tip.style.opacity=1});
+  box.addEventListener("mouseleave",()=>tip.style.opacity=0);
+}).catch(()=>{box.insertAdjacentHTML("beforeend",'<p class="mute" style="padding:20px">213 teams from 43 countries. The map could not load.</p>')});
+}
+</script>
+</body>
+</html>
